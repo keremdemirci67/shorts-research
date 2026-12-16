@@ -1,0 +1,76 @@
+{
+  "turkish": [
+    "enesozcanileyapayzeka",
+    "ceyhuntokgezer",
+    "tolgavuranel",
+    "mervealattofficial",
+    "ozansihay",
+    "burakozerweb",
+    "ertanlabs",
+    "cicekileteknoloji",
+    "dolunay_ozeren",
+    "misserturan.ai",
+    "berkayylcn.ai",
+    "erengul_ile_yapayzeka",
+    "dorukyalcinsoy",
+    "fatihguner",
+    "hakanakben",
+    "defneincekara.ai",
+    "tahiryildiz",
+    "ecehanyildirim",
+    "yapayzekahocasi",
+    "denizkilinc.ai",
+    "erhanmeydan",
+    "thealiilhan",
+    "burakcakir.ai",
+    "ileriexcel",
+    "uretenmuhendis"
+  ],
+  "discovery": [
+    "https://www.bahadir.digital/her-gun-5-dakika-yapay-zeka-instagram-hesaplari/",
+    "https://www.youtube.com/watch?v=EOlIv8dD1IU",
+    "https://creatodex.com/en/turkiye/tech-ai"
+  ],
+  "weights": {
+    "demand": 25,
+    "local": 25,
+    "hook": 15,
+    "demo": 15,
+    "novelty": 10,
+    "ease": 10
+  },
+  "allocation": [
+    50,
+    30,
+    15,
+    5
+  ],
+  "ageFactors": [
+    1,
+    0.9,
+    0.65,
+    0.35
+  ],
+  "momentumWeight": 6,
+  "saturationPenalty": 12,
+  "obsoletePenalty": 25,
+  "pilot": [
+    "Dg4qwARSccQ",
+    "Dg4RkK6hER5",
+    "Dg4GwupvqeP",
+    "Dg34DR9SEfs",
+    "Dg3WRlCBRFf",
+    "Dg2j-VksE4Y",
+    "Dg2jWo_AgCn",
+    "Dg2QTWdS0tk",
+    "Dg19GHKRvJb",
+    "Dg1F0PDvo0T"
+  ],
+  "productCheckedAt": "2026-12-13T15:31:52.101Z",
+  "evergreenApproved": [],
+  "context": {
+    "privacy": "https://dergipark.org.tr/tr/pub/kvkd/article/1491615",
+    "local": "https://yz.org.tr/",
+    "plugins": "https://alisalihsapanci.com/egitim"
+  }
+}

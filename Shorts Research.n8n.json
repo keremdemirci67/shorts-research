@@ -1,0 +1,345 @@
+{
+  "name": "Shorts Research",
+  "nodes": [
+    {
+      "name": "Find Shorts",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Find Shorts",
+        "formDescription": "Find recent YouTube Shorts candidates and save the most viewed results to Airtable.",
+        "responseMode": "lastNode",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Niche",
+              "placeholder": "Marvel Rivals",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Lookback days",
+              "fieldType": "number",
+              "placeholder": "14"
+            }
+          ]
+        },
+        "options": {
+          "path": "find-shorts",
+          "buttonLabel": "Find Shorts"
+        }
+      },
+      "id": "400e9751-a878-4911-bf33-2869e8145857",
+      "webhookId": "d5857204-fc83-4ae4-8bab-18b45deedef7"
+    },
+    {
+      "name": "Find and save candidates",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 250000
+        }
+      },
+      "id": "7a3ec1e7-aac5-4233-9970-f430d85c423e"
+    },
+    {
+      "name": "Find Shorts result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "={{ $json.html }}"
+      },
+      "id": "d60b447e-02a3-4b6b-b921-078c79ea5b02",
+      "webhookId": "fb066125-85d5-4b5c-9b65-d450aec241f1"
+    },
+    {
+      "name": "Generate ideas",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {
+        "formTitle": "Generate ideas",
+        "formDescription": "Check Shortlist and add a note in Airtable for each video you want to use. This run uses up to 10 checked rows with notes.",
+        "responseMode": "lastNode",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Niche",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Direction",
+              "fieldType": "textarea",
+              "placeholder": "Audience, tone, or constraints"
+            }
+          ]
+        },
+        "options": {
+          "path": "shorts-ideas",
+          "buttonLabel": "Generate ideas"
+        }
+      },
+      "id": "fdba3e15-75b1-4ad9-a641-f03112777cfc",
+      "webhookId": "65c29b3b-766c-4054-902e-098fe4e5d521"
+    },
+    {
+      "name": "Generate and save ideas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/ideas",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 250000
+        }
+      },
+      "id": "1dcbab4f-43f9-45c8-b69f-1f978e015856"
+    },
+    {
+      "name": "Generate ideas result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        500,
+        220
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "={{ $json.html }}"
+      },
+      "id": "74b1defa-f0a4-4449-b52a-686fa0de47a1",
+      "webhookId": "dc0e8919-fc0b-4e88-a1dc-2733ea35d19f"
+    },
+    {
+      "name": "Daily metadata refresh",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        440
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 4
+            }
+          ]
+        }
+      },
+      "id": "87024a10-8270-4def-81d8-5ea6edeb199a"
+    },
+    {
+      "name": "Refresh older YouTube data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/refresh",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 250000
+        }
+      },
+      "id": "efd3481d-b3c4-46d3-b487-96fbdbccab17"
+    },
+    {
+      "name": "Write Shorts script",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        880
+      ],
+      "parameters": {
+        "formTitle": "Write Shorts script",
+        "formDescription": "Pick a video from the view-ranked YouTube results and enter its topic in your own words. Gemini drafts one 30\u201345 second script.",
+        "responseMode": "lastNode",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic",
+              "placeholder": "Use AI to turn a rough voice note into a shot list",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Language",
+              "placeholder": "English or Turkish"
+            },
+            {
+              "fieldLabel": "Direction",
+              "fieldType": "textarea",
+              "placeholder": "Audience, tone, demo steps, or facts to include"
+            }
+          ]
+        },
+        "options": {
+          "path": "shorts-script",
+          "buttonLabel": "Write script"
+        }
+      },
+      "id": "99e4151e-2436-47e0-8a24-1e826879bfd9",
+      "webhookId": "1aba2691-899e-4bad-a2d0-992a81cc3b60"
+    },
+    {
+      "name": "Generate and save script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        880
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/script",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 250000
+        }
+      },
+      "id": "472468c4-c6cc-4d26-9ffa-d863b3cb050b"
+    },
+    {
+      "name": "Shorts script result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        500,
+        880
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "={{ $json.html }}"
+      },
+      "id": "9c3de35b-4113-433b-bff8-3762943fb5d0",
+      "webhookId": "6be8de1b-81fb-446a-9a09-5f69cabb9a5d"
+    }
+  ],
+  "connections": {
+    "Find Shorts": {
+      "main": [
+        [
+          {
+            "node": "Find and save candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find and save candidates": {
+      "main": [
+        [
+          {
+            "node": "Find Shorts result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate ideas": {
+      "main": [
+        [
+          {
+            "node": "Generate and save ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate and save ideas": {
+      "main": [
+        [
+          {
+            "node": "Generate ideas result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily metadata refresh": {
+      "main": [
+        [
+          {
+            "node": "Refresh older YouTube data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Shorts script": {
+      "main": [
+        [
+          {
+            "node": "Generate and save script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate and save script": {
+      "main": [
+        [
+          {
+            "node": "Shorts script result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}

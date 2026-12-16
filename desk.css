@@ -1,0 +1,56 @@
+#health{margin-top:16px;color:#4a5f68;font-size:13px}
+#health .row{flex-wrap:wrap}
+#light{background:#8ba6a0;width:9px;height:9px;border-radius:50%}
+#light.ok{background:#199677}#light.warn{background:#ce7519}
+#health button{font-size:13px;height:33px}
+#health .idea{margin-top:12px}
+#healthText{flex:1 1 265px}
+#health h3{font-size:16px;margin:0 0 8px}
+#runs{max-height:320px;overflow:auto;margin-top:15px}
+#runs summary{font-weight:500}
+#health .repeat{justify-content:flex-start}
+#lab,#profile{padding-bottom:85px;max-width:1190px}
+#profile{max-width:900px}
+.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;margin-top:24px}
+.workspace aside .idea{padding:17px}aside select{margin:12px 0;max-width:100%;width:100%}
+#projects{max-height:52vh;overflow:auto;margin-top:13px}
+#projects button,.choices button{display:block;width:100%;padding:11px 13px;height:auto;text-align:left;white-space:normal;line-height:1.45;overflow-wrap:anywhere;margin:7px 0}
+#projects small{margin-top:4px;font-weight:400}
+.workspace .idea,#profile .idea{margin-bottom:16px}
+#editor h2,#instructions h2{margin:0 0 18px}
+#editor .row{margin:10px 0}
+#editor .row select{max-width:100%}
+#lab .row,#profile .row{flex-wrap:wrap}
+#editor .field,#instructions .field,#ideas .field{display:block;margin-top:12px}
+.field label{display:block;height:auto;font-size:13px;color:#465e65;margin:0 0 6px;padding:0;font-weight:600;border:none;background:none}
+.idea .field textarea{font-size:15px;padding:11px 13px;line-height:1.5;min-height:45px;margin:0;border-color:#ccd6d9;display:block}
+textarea:focus,button:focus-visible,select:focus-visible{outline:2px solid #217e6d;outline-offset:1px}
+.idea button.active{background:#115f56;color:white}
+#editor .draft textarea{font-size:17px;line-height:1.55}
+.idea .note{margin:14px 0}
+#editor .tag,.idea .tag{display:inline-block}
+#editor .actionline{position:sticky;bottom:8px;background:white;padding:12px;box-shadow:0 3px 18px #122e3720;border:1px solid var(--line);border-radius:13px}
+#editor .repeat{height:auto;justify-content:flex-start;padding:0}
+#editor .repeat input{flex:none}
+#editor .review{padding:14px 0;border-top:1px solid var(--line);margin-top:18px}
+#editor .versions{white-space:pre-wrap;max-height:360px;overflow:auto}
+#editor .choices button:hover,#projects button:hover{background:#effaf6}
+#labStatus{font-size:13px;color:#166457}
+#lab .ref{line-height:1.6}
+#opps .idea .source{overflow-wrap:anywhere}
+#error{z-index:99;max-width:90%;cursor:pointer}
+#progress{margin:0 0 8px}
+#editor select{max-width:100%}
+#ideas details p{font-size:14px}
+@media(max-width:920px){.workspace{grid-template-columns:1fr}.workspace aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}#projects{max-height:150px}nav .tabs{margin:0}nav .tabs button{padding:0 8px}}
+@media(max-width:560px){.workspace aside{display:block}nav .tabs button{font-size:12px;padding:0 4px}nav .tabs{flex-wrap:wrap}footer{padding:10px;gap:5px}footer button{padding:0 8px}#lab h1{font-size:28px}#editor .actionline{bottom:0}#health .push{margin-left:0}}
+#batchPanel{margin:18px 0}
+#batchPanel .row{gap:12px}
+#batchPanel select{max-width:100%}
+#batchStage{font-size:13px;color:#46655e;margin-bottom:0}
+#batchPanel details{margin-top:14px}
+#batchPanel summary{cursor:pointer;font-weight:600;color:#135e54}
+#batchList article{border-top:1px solid var(--line);margin-top:20px;padding:12px 0}
+#batchList article h3{margin:0;font-size:18px}
+#batchList article p{white-space:pre-line;max-width:72ch;font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+#batchEvents{font-size:14px;max-height:250px;overflow:auto}

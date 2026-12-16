@@ -1,0 +1,13 @@
+.env
+.local/
+.env.*
+!.env.example
+.env-*
+*.pem
+*.key
+node_modules/
+*.log
+*.tmp
+.DS_Store
+__pycache__/
+.venv/
